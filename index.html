@@ -13,6 +13,7 @@
       padding: 0;
       user-select: none;
       -webkit-user-select: none;
+      -webkit-touch-callout: none;
       -webkit-tap-highlight-color: transparent;
     }
 
@@ -24,6 +25,7 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       color: #fff;
       touch-action: none;
+      -webkit-touch-callout: none;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -37,6 +39,7 @@
       max-height: 860px;
       overflow: hidden;
       background: #1a2234;
+      -webkit-touch-callout: none;
     }
 
     @media (min-width: 450px) {
@@ -52,6 +55,7 @@
       display: block;
       width: 100%;
       height: 100%;
+      -webkit-touch-callout: none;
     }
 
     .hud {
@@ -1387,7 +1391,7 @@
       const actualBest = Math.max(lastPts, bestScore);
       const botHandle = TELEGRAM_BOT_USERNAME.replace(/^@/, '');
       const text = `🍌 Я собрал ${lastPts} бананов в игре «Monkey Propeller Jetpack»! Мой рекорд: ${actualBest}. Попробуй побить!`;
-      const shareUrl = `https://t.me/share/url?url=${encodeURIComponent(`https://t.me/${botHandle}`)}&text=${encodeURIComponent(text)}`;
+      const shareUrl = `https://t.me/share/url?url=${encodeURIComponent('@JollyChimpGame')}&text=${encodeURIComponent(text)}`;
 
       if (tg && typeof tg.openTelegramLink === 'function') {
         tg.openTelegramLink(shareUrl);
@@ -1524,10 +1528,17 @@
       holding = active;
     }
 
-    window.addEventListener('pointerdown', (e) => {
-      if (e.target.closest('button') || e.target.closest('.overlay') || e.target.closest('.stat-pill')) return;
-      setHolding(true);
+    window.addEventListener('contextmenu', (e) => {
+      if (!e.target.closest('input, textarea')) e.preventDefault();
     });
+    window.addEventListener('selectstart', (e) => {
+      if (!e.target.closest('input, textarea')) e.preventDefault();
+    });
+    window.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('button') || e.target.closest('.overlay') || e.target.closest('.stat-pill') || e.target.closest('input, textarea')) return;
+      if (e.pointerType === 'touch') e.preventDefault();
+      setHolding(true);
+    }, { passive: false });
     window.addEventListener('pointerup', () => setHolding(false));
     window.addEventListener('pointercancel', () => setHolding(false));
 
