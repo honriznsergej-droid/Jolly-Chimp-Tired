@@ -628,7 +628,7 @@
      * (можно указать ссылку от новой Google Таблицы)
      */
     const GOOGLE_SHEET_API_URL = 'https://script.google.com/macros/s/AKfycbzXm92CRUXKidl6kA7sa03zgwmW4qWLpEz2DL5ObhhzC7354AoZ3zFMUrfTzDan-sBg/exec';
-    const TELEGRAM_BOT_USERNAME = '@JollyChimpGame';
+    const GAME_SHARE_URL = 'https://t.me/JollyChimpGame';
 
     // URL серверного API Jolly Chimp. Владелец бота должен заменить значение
     // на свой HTTPS-домен, проксирующий production endpoint /game/*.
@@ -1373,35 +1373,16 @@
       if (e.target === leaderboardOverlay) closeLeaderboard();
     });
 
-    function copyTextFallback(text) {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).catch(() => {});
-      }
-    }
-
     shareTgBtn.addEventListener('click', () => {
       const lastPts = Math.floor(score);
       const actualBest = Math.max(lastPts, bestScore);
-      const botUrl = 'https://t.me/JollyChimpGame';
-      const text = `🍌 Я собрал ${lastPts} бананов в игре «Monkey Propeller Jetpack»! Мой рекорд: ${actualBest}. Попробуй побить!`;
-      const shareUrl = `https://t.me/share/url?url=${encodeURIComponent(botUrl)}&text=${encodeURIComponent(text)}`;
+      const shareText = `\n🍌 Я собрал ${lastPts} бананов в игре «Monkey Propeller Jetpack»! Мой рекорд: ${actualBest}. Попробуй побить!`;
+      const shareUrl = `https://t.me/share/url?url=${encodeURIComponent(GAME_SHARE_URL)}&text=${encodeURIComponent(shareText)}`;
 
-      const platform = (tg && tg.platform) || '';
-      const isDesktop = ['tdesktop', 'macos', 'weba', 'web', 'unknown', ''].includes(platform);
-
-      if (!isDesktop && tg && typeof tg.openTelegramLink === 'function') {
+      if (tg && typeof tg.openTelegramLink === 'function') {
         tg.openTelegramLink(shareUrl);
-        return;
-      }
-
-      const opened = window.open(shareUrl, '_blank', 'noopener,noreferrer');
-      if (!opened) {
-        copyTextFallback(`${text}\n${botUrl}`);
-        if (tg && typeof tg.openTelegramLink === 'function') {
-          tg.openTelegramLink(shareUrl);
-        } else {
-          window.location.href = shareUrl;
-        }
+      } else {
+        window.open(shareUrl, '_blank', 'noopener,noreferrer');
       }
     });
 
@@ -3569,22 +3550,22 @@
         const drawY = b.y + Math.sin(b.bobPhase) * 5;
         ctx.save();
         ctx.translate(b.x, drawY);
-        ctx.rotate(-0.45);
+        ctx.rotate(-0.25);
+
+        ctx.fillStyle = 'rgba(255, 224, 102, 0.25)';
+        ctx.beginPath();
+        ctx.arc(0, 0, b.r + 5, 0, Math.PI * 2);
+        ctx.fill();
 
         ctx.fillStyle = '#ffd60a';
-        ctx.strokeStyle = '#92400e';
-        ctx.lineWidth = 1.8;
-        ctx.lineJoin = 'round';
-        ctx.lineCap = 'round';
-
+        ctx.strokeStyle = '#ffd60a';
+        ctx.lineWidth = 2;
         ctx.beginPath();
-        ctx.moveTo(-14, -7);
-        ctx.bezierCurveTo(-5, -15, 8, -12, 15, 5);
-        ctx.bezierCurveTo(6, -3, -5, -4, -12, -2);
+        ctx.arc(-4, 0, 13, -0.85, 0.85);
+        ctx.arc(2, 0, 10, 0.85, -0.85, true);
         ctx.closePath();
         ctx.fill();
         ctx.stroke();
-
         ctx.restore();
       }
     }
