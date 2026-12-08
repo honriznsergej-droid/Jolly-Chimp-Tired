@@ -628,7 +628,7 @@
      * (можно указать ссылку от новой Google Таблицы)
      */
     const GOOGLE_SHEET_API_URL = 'https://script.google.com/macros/s/AKfycbzXm92CRUXKidl6kA7sa03zgwmW4qWLpEz2DL5ObhhzC7354AoZ3zFMUrfTzDan-sBg/exec';
-    const TELEGRAM_BOT_USERNAME = '@HerculesApp';
+    const TELEGRAM_BOT_USERNAME = '@JollyChimpGame';
 
     // URL серверного API Jolly Chimp. Владелец бота должен заменить значение
     // на свой HTTPS-домен, проксирующий production endpoint /game/*.
@@ -1382,8 +1382,7 @@
     shareTgBtn.addEventListener('click', () => {
       const lastPts = Math.floor(score);
       const actualBest = Math.max(lastPts, bestScore);
-      const botHandle = (TELEGRAM_BOT_USERNAME || 'HerculesApp').replace(/^@/, '');
-      const botUrl = `https://t.me/${botHandle}`;
+      const botUrl = 'https://t.me/JollyChimpGame';
       const text = `🍌 Я собрал ${lastPts} бананов в игре «Monkey Propeller Jetpack»! Мой рекорд: ${actualBest}. Попробуй побить!`;
       const shareUrl = `https://t.me/share/url?url=${encodeURIComponent(botUrl)}&text=${encodeURIComponent(text)}`;
 
@@ -3570,46 +3569,54 @@
         const drawY = b.y + Math.sin(b.bobPhase) * 5;
         ctx.save();
         ctx.translate(b.x, drawY);
-        ctx.rotate(-0.35);
+        ctx.rotate(-0.45);
 
-        const glow = ctx.createRadialGradient(0, 0, 2, 0, 0, b.r + 7);
-        glow.addColorStop(0, 'rgba(255, 240, 77, 0.55)');
+        const glow = ctx.createRadialGradient(0, 0, 2, 0, 0, b.r + 8);
+        glow.addColorStop(0, 'rgba(255, 242, 117, 0.5)');
         glow.addColorStop(1, 'rgba(255, 214, 10, 0)');
         ctx.fillStyle = glow;
         ctx.beginPath();
-        ctx.arc(0, 0, b.r + 7, 0, Math.PI * 2);
+        ctx.arc(0, 0, b.r + 8, 0, Math.PI * 2);
         ctx.fill();
 
-        const bananaGrad = ctx.createLinearGradient(-12, -10, 12, 10);
-        bananaGrad.addColorStop(0, '#fff176');
-        bananaGrad.addColorStop(0.5, '#ffd60a');
-        bananaGrad.addColorStop(1, '#ffb703');
+        const bananaGrad = ctx.createLinearGradient(-15, -11, 15, 11);
+        bananaGrad.addColorStop(0, '#fff37a');
+        bananaGrad.addColorStop(0.55, '#ffd60a');
+        bananaGrad.addColorStop(1, '#f4a200');
 
         ctx.fillStyle = bananaGrad;
-        ctx.strokeStyle = '#b45309';
+        ctx.strokeStyle = '#92400e';
         ctx.lineWidth = 1.8;
         ctx.lineJoin = 'round';
+        ctx.lineCap = 'round';
+
         ctx.beginPath();
-        ctx.moveTo(-12, -6);
-        ctx.quadraticCurveTo(0, -14, 13, 3);
-        ctx.quadraticCurveTo(15, 7, 11, 8);
-        ctx.quadraticCurveTo(1, -2, -10, 2);
-        ctx.quadraticCurveTo(-14, 0, -12, -6);
+        ctx.moveTo(-14, -7);
+        ctx.bezierCurveTo(-5, -15, 8, -12, 15, 5);
+        ctx.bezierCurveTo(6, -3, -5, -4, -12, -2);
         ctx.closePath();
         ctx.fill();
         ctx.stroke();
 
-        ctx.fillStyle = '#7c2d12';
+        ctx.fillStyle = '#5c2d0c';
         ctx.beginPath();
-        ctx.arc(-11.5, -4.5, 1.8, 0, Math.PI * 2);
+        ctx.moveTo(-12.5, -6.5);
+        ctx.lineTo(-16.5, -9.5);
+        ctx.lineTo(-14.5, -11.5);
+        ctx.lineTo(-11.5, -7.2);
+        ctx.closePath();
         ctx.fill();
 
-        ctx.strokeStyle = 'rgba(255, 255, 255, 0.75)';
-        ctx.lineWidth = 1.4;
-        ctx.lineCap = 'round';
+        ctx.fillStyle = '#451a03';
         ctx.beginPath();
-        ctx.moveTo(-7, -5);
-        ctx.quadraticCurveTo(1, -9, 8, -1);
+        ctx.arc(14.5, 4.6, 1.8, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.8)';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(-9, -7);
+        ctx.bezierCurveTo(-2, -11, 5, -9, 10, 0);
         ctx.stroke();
 
         ctx.restore();
