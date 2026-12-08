@@ -3571,20 +3571,7 @@
         ctx.translate(b.x, drawY);
         ctx.rotate(-0.45);
 
-        const glow = ctx.createRadialGradient(0, 0, 2, 0, 0, b.r + 8);
-        glow.addColorStop(0, 'rgba(255, 242, 117, 0.5)');
-        glow.addColorStop(1, 'rgba(255, 214, 10, 0)');
-        ctx.fillStyle = glow;
-        ctx.beginPath();
-        ctx.arc(0, 0, b.r + 8, 0, Math.PI * 2);
-        ctx.fill();
-
-        const bananaGrad = ctx.createLinearGradient(-15, -11, 15, 11);
-        bananaGrad.addColorStop(0, '#fff37a');
-        bananaGrad.addColorStop(0.55, '#ffd60a');
-        bananaGrad.addColorStop(1, '#f4a200');
-
-        ctx.fillStyle = bananaGrad;
+        ctx.fillStyle = '#ffd60a';
         ctx.strokeStyle = '#92400e';
         ctx.lineWidth = 1.8;
         ctx.lineJoin = 'round';
@@ -3596,27 +3583,6 @@
         ctx.bezierCurveTo(6, -3, -5, -4, -12, -2);
         ctx.closePath();
         ctx.fill();
-        ctx.stroke();
-
-        ctx.fillStyle = '#5c2d0c';
-        ctx.beginPath();
-        ctx.moveTo(-12.5, -6.5);
-        ctx.lineTo(-16.5, -9.5);
-        ctx.lineTo(-14.5, -11.5);
-        ctx.lineTo(-11.5, -7.2);
-        ctx.closePath();
-        ctx.fill();
-
-        ctx.fillStyle = '#451a03';
-        ctx.beginPath();
-        ctx.arc(14.5, 4.6, 1.8, 0, Math.PI * 2);
-        ctx.fill();
-
-        ctx.strokeStyle = 'rgba(255, 255, 255, 0.8)';
-        ctx.lineWidth = 1.5;
-        ctx.beginPath();
-        ctx.moveTo(-9, -7);
-        ctx.bezierCurveTo(-2, -11, 5, -9, 10, 0);
         ctx.stroke();
 
         ctx.restore();
